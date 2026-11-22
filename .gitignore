@@ -1,0 +1,36 @@
+# Local runtimes and virtual environments
+.venv/
+venv/
+.python/
+
+# Downloaded AI models
+/models/
+*.pt
+*.gguf
+*.task
+
+# Captured data and generated output
+/data/
+/outputs/
+/runs/
+*.log
+
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Temporary files and local secrets
+/tmp/
+.env
+.env.*
+!.env.example
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# README screenshots in docs/images/ are intentionally tracked.

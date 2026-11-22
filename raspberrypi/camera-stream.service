@@ -1,0 +1,18 @@
+[Unit]
+Description=Raspberry Pi camera and direction outputs
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi
+Environment=CAMERA_FPS=15
+EnvironmentFile=-/etc/default/camera-stream
+ExecStart=/home/pi/venv/bin/python3 /home/pi/camera_server.py --fps ${CAMERA_FPS}
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
